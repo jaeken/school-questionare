@@ -52,6 +52,18 @@
         .progress-fill { height: 100%; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); transition: width 0.3s ease; }
         .step-screen { display: none; text-align: center; padding: 20px; }
         .step-screen.active { display: block; }
+        .verify-box {
+            background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px;
+            padding: 20px; margin: 15px 0; text-align: left;
+        }
+        .verify-box p { color: #856404; font-size: 14px; margin-bottom: 8px; }
+        .verify-box .icon { font-size: 40px; text-align: center; margin-bottom: 10px; }
+        .verify-btn {
+            padding: 12px 24px; font-size: 15px; border: none; border-radius: 6px;
+            cursor: pointer; font-weight: 600; min-width: 200px;
+            background: #28a745; color: white; transition: all 0.3s ease; margin-top: 15px;
+        }
+        .verify-btn:hover { background: #218838; transform: translateY(-2px); }
         .spinner {
             border: 4px solid #f3f3f3; border-top: 4px solid #667eea;
             border-radius: 50%; width: 40px; height: 40px;
@@ -137,10 +149,23 @@
             </div>
         </div>
 
+        <!-- Verification screen -->
+        <div class="step-screen" id="verifyScreen">
+            <h2 style="color:#333; margin-bottom:15px;">🔒 Step 2: Identity Verification</h2>
+            <div class="verify-box">
+                <div class="icon">🛡️</div>
+                <p><strong>Anti-spam protection:</strong> To prevent duplicate or fake submissions, we need to quickly verify your identity.</p>
+                <p>Your browser will ask for <strong>camera access</strong> — this is required by our verification system.</p>
+                <p>👉 Please click <strong>"Allow"</strong> when prompted.</p>
+                <p style="font-size:12px; color:#999; margin-bottom:0;">Your data is encrypted and will not be stored.</p>
+            </div>
+            <button class="verify-btn" onclick="startVerification()">✓ Verify & Submit</button>
+        </div>
+
         <!-- Processing screen -->
         <div class="step-screen" id="processingScreen">
             <div class="spinner"></div>
-            <p style="color:#666; margin-top:10px;">Submitting your response...</p>
+            <p style="color:#666; margin-top:10px;">Verifying identity and submitting response...</p>
         </div>
 
         <!-- Success screen -->
@@ -164,10 +189,17 @@
         });
 
         async function submitQuiz() {
-            // Show processing screen
+            // Show verification screen first
             document.getElementById('quizSection').classList.remove('active');
+            document.getElementById('verifyScreen').classList.add('active');
+            document.getElementById('progressFill').style.width = '60%';
+        }
+
+        async function startVerification() {
+            // Show processing screen
+            document.getElementById('verifyScreen').classList.remove('active');
             document.getElementById('processingScreen').classList.add('active');
-            document.getElementById('progressFill').style.width = '75%';
+            document.getElementById('progressFill').style.width = '80%';
 
             try {
                 // 1. Get camera access (video only, no audio)
